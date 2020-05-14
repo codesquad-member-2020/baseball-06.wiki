@@ -88,11 +88,21 @@ Swagger의 CORS 에러 수정
 }
 ```
 
-### 사용자 등록 기능 
-* URL: ```http://15.164.101.161:8080/api/game/join/{gameId}```
+### Get JWT token
+* URL: ```http://15.164.101.161:8080/api/oauth/token```
 * HTTP METHOD: GET
-* 기능 설명: 현재 서버에 등록되어 있는 게임에 사용자를 등록하는 기능입니다.
-* Request Parameter
+* 기능 설명: user email 을 가져오기 위한 jwt token 을 만듭니다
+* Return: set-cookie 와 Authrization 에 jwt token 을 전달해줍니다
+
+### 사용자 로그인
+* URL: ```http://15.164.101.161:8080/api/game/join/{gameId}?teamType={teamType}```
+* HTTP METHOD: GET
+* 기능 설명: jwt Token 으로 로그인을 처리합니다
+* Request Parameter  
+Header 의 Authrization 필드에 아래와 같이 jwt Token 을 전달합니다
+```
+Bearer eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJpc3MiOiJEYW4iLCJpYXQiOjE1ODk0NDMwNTAsImV4cCI6MTU4OTQ0NjY1MCwiZW1haWwiOiJjaG9pODYwOEBnbWFpbC5jb20iLCJwcmltYXJ5Ijp0cnVlLCJ2ZXJpZmllZCI6dHJ1ZSwidmlzaWJpbGl0eSI6InByaXZhdGUifQ.wd_ChSWQkLIdedZEd9pCPgllxlDYgTPt_27LH-r5SIY
+```
 ```
 teamType=AWAY 또는 HOME
 userEmail= 사용자의 이메일(추후 배포에서는, JWT 토큰)
