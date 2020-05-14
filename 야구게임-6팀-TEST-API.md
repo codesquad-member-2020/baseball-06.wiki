@@ -99,12 +99,11 @@ Swagger의 CORS 에러 수정
 * HTTP METHOD: GET
 * 기능 설명: jwt Token 으로 로그인을 처리합니다
 * Request Parameter  
-Header 의 Authrization 필드에 아래와 같이 jwt Token 을 전달합니다
+
+- Header 의 Authrization 필드에 아래와 같이 jwt Token 을 전달합니다
 ```
 Bearer eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJpc3MiOiJEYW4iLCJpYXQiOjE1ODk0NDMwNTAsImV4cCI6MTU4OTQ0NjY1MCwiZW1haWwiOiJjaG9pODYwOEBnbWFpbC5jb20iLCJwcmltYXJ5Ijp0cnVlLCJ2ZXJpZmllZCI6dHJ1ZSwidmlzaWJpbGl0eSI6InByaXZhdGUifQ.wd_ChSWQkLIdedZEd9pCPgllxlDYgTPt_27LH-r5SIY
 ```
 ```
-teamType=AWAY 또는 HOME
-userEmail= 사용자의 이메일(추후 배포에서는, JWT 토큰)
+teamType=AWAY or HOME
 ```
-* Remark: 2번 게임을 실행하기 위해서는 사용자 등록 기능을 활용하여야 합니다.
