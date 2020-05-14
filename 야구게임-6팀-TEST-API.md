@@ -1,10 +1,14 @@
-## 야구게임 6팀 테스트 API (3차)
-* 배포 시간: 2020년 5월 14일 15시 00분
+## 야구게임 6팀 테스트 API (5차)
+* 배포 시간: 2020년 5월 15일 3시 00분
 * API Swagger 확인: ```http://15.164.101.161:8080/swagger-ui.html```
 
-### 주요 배포사항 (3차 배포)
-스트라이크 횟수가 3을 초과하는 버그 수정
-Swagger의 CORS 에러 수정
+### 주요 배포사항 (5차 배포)
+* GitHub OAuth2 로그인 기능
+* 3스트라이크 시 아웃, 3아웃 시 이닝 교체, 3루수 있을 때 안타 시 점수 득점 기능 구현
+	* 단, 9회 말 이후에도 계속 게임이 끝나지 않고 진행되니 이 부분은 클라이언트가 해결해야 함
+* 이닝 전체 정보 가져올 때 현재 1루수, 2루수, 3루수 정보 가져오는 기능 구현
+* 이닝 전체 정보 가져오는 링크 변경
+* 선수 전체 정보 가져오기 기능 구현
 
 ### 게임 시작 기능
 * URL: ```15.164.101.161:8080/api/game/start/{gameId}```
@@ -49,11 +53,10 @@ Swagger의 CORS 에러 수정
 * Remark: 게임 진행 기능은 현재 투구에 대한 최종 타자의 결과만 알려줍니다. 이에 따른 루수, 점수 등 변화를 알고 싶으시다면 별도의 API를 요청하셔야 합니다.
 * Remark 2: 현재 1회 초만 플레이가 가능하며, 1회 초 이닝을 넘어 게임이 진행되지 않습니다. 또한, 1루수/2루수/3루수/안타/점수 정보도 제공되지 않습니다.
 
-### 게임 현황 정보기능
-* URL: ```http://15.164.101.161:8080/api/game/info/{gameId}```
+### 이닝 현황 정보기능 (5차 배포에서 /team/이 추가됨)
+* URL: ```http://15.164.101.161:8080/api/game/info/team/{gameId}```
 * HTTP METHOD: GET
 * Response Body: 현재 이닝의 전체 정보를 알려주는 API입니다.
-	* 현재 1루수, 2루수, 3루수에 대한 정보는 보여주지 않습니다.
 ```
 {
   "body": {
@@ -65,36 +68,122 @@ Swagger의 CORS 에러 수정
         "type": "EARLY",
         "score": 0,
         "end": false,
-        "createdAt": [
-          2020,
-          5,
-          13,
-          10,
-          14,
-          20
-        ]
+        "createdAt": "2020-05-14T17:46:14"
       }
     ],
     "lateInningList": [],
     "inningStatus": {
       "id": 1,
       "halfInningId": 1,
-      "strike": 0,
-      "ball": 1,
+      "strike": 1,
+      "ball": 0,
       "out": 0,
-      "status": "0S 1B 0O"
+      "status": "1S 0B 0O"
+    },
+    "baseStatus": {
+      "id": 1,
+      "halfInningId": 1,
+      "firstBase": false,
+      "secondBase": false,
+      "thirdBase": false
     }
   }
 }
 ```
+* Remark: ```first_base```가 1루수, ```second_base```가 2루수, ```third_base```가 3루수며 해당 루수에 선수가 있으면 true, 없으면 false를 반환합니다. 어떤 선수가 있는 지에 대한 정보는 보여주지 않습니다. 오로지 있느냐, 없느냐의 존재성만 판단합니다.
 
-### Get JWT token
+### 게임별 팀 정보기능 (5차 배포에서 /team/이 추가됨)
+* URL: ```http://15.164.101.161:8080/api/game/info/team/{gameId}```
+* HTTP METHOD: GET
+* Response Body: 특정한 게임에 참여하는 팀 전체의 정보를 반환하는 기능입니다.
+```
+{
+  "body": [
+    {
+      "id": 1,
+      "name": "BE HONUX",
+      "pitcherList": [
+        {
+          "id": 1,
+          "teamId": 1,
+          "name": "투수HONUX"
+        }
+      ],
+      "batterList": [
+        {
+          "id": 2,
+          "teamId": 1,
+          "name": "타자1DION",
+          "battingAverage": 0.333
+        },
+        {
+          "id": 3,
+          "teamId": 1,
+          "name": "타자2JINIE",
+          "battingAverage": 0.333
+        },
+        {
+          "id": 4,
+          "teamId": 1,
+          "name": "타자3CORY",
+          "battingAverage": 0.333
+        }
+      ]
+    },
+    {
+      "id": 2,
+      "name": "DOOSAN d home",
+      "pitcherList": [
+        {
+          "id": 5,
+          "teamId": 2,
+          "name": "투수JK"
+        }
+      ],
+      "batterList": [
+        {
+          "id": 6,
+          "teamId": 2,
+          "name": "타자1DAVID",
+          "battingAverage": 0.333
+        },
+        {
+          "id": 7,
+          "teamId": 2,
+          "name": "타자2DELMA",
+          "battingAverage": 0.333
+        },
+        {
+          "id": 8,
+          "teamId": 2,
+          "name": "타자3XP",
+          "battingAverage": 0.333
+        },
+        {
+          "id": 9,
+          "teamId": 2,
+          "name": "타자4ALEX",
+          "battingAverage": 0.333
+        },
+        {
+          "id": 10,
+          "teamId": 2,
+          "name": "타자5HAMIL",
+          "battingAverage": 0.333
+        }
+      ]
+    }
+  ]
+}
+```
+
+### JWT 토큰 취득 기능
 * URL: ```http://15.164.101.161:8080/api/oauth/token```
 * HTTP METHOD: GET
 * 기능 설명: user email 을 가져오기 위한 jwt token 을 만듭니다
 * Return: set-cookie 와 Authrization 에 jwt token 을 전달해줍니다
 
-### 사용자 로그인
+### 사용자 로그인 기능
 * URL: ```http://15.164.101.161:8080/api/game/join/{gameId}?teamType={teamType}```
 * HTTP METHOD: GET
 * 기능 설명: jwt Token 으로 로그인을 처리합니다
