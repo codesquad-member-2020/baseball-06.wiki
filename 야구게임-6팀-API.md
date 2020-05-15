@@ -92,16 +92,18 @@
 ```
 * Remark: ```first_base```가 1루수, ```second_base```가 2루수, ```third_base```가 3루수며 해당 루수에 선수가 있으면 true, 없으면 false를 반환합니다. 어떤 선수가 있는 지에 대한 정보는 보여주지 않습니다. 오로지 있느냐, 없느냐의 존재성만 판단합니다.
 
-### 게임별 팀 정보기능 (5차 배포에서 /team/이 추가됨)
+### 서버에 저장된 게임 정보 확인 및 게임 별 팀 정보기능 (5차 배포에서 /team/이 추가됨)
 * URL: ```http://15.164.101.161:8080/api/game/info/team/{gameId}```
 * HTTP METHOD: GET
 * Response Body: 특정한 게임에 참여하는 팀 전체의 정보를 반환하는 기능입니다.
+	* 처음 나오는 팀이 Away, 그 다음에 나오는 팀이 Home입니다.
+* 현재 게임이 총 6개가 있습니다. 1부터 6까지 넣어보시면서 확인하세요.
 ```
 {
   "body": [
     {
       "id": 1,
-      "name": "BE HONUX",
+      "name": "BE HONUX", //Away
       "pitcherList": [
         {
           "id": 1,
@@ -132,7 +134,7 @@
     },
     {
       "id": 2,
-      "name": "DOOSAN d home",
+      "name": "DOOSAN d home", //Home
       "pitcherList": [
         {
           "id": 5,
